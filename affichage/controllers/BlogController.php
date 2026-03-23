@@ -1,0 +1,36 @@
+
+<?php
+class BlogController extends AbstractController
+{
+       public function index(): void
+    {
+        require "data/data-articles.php";
+        $this->render("blog", [
+            "articles" => $articles
+        ]);
+        
+    }
+    
+    //**********************************
+    
+    public function article( int $id) : void
+{
+    require "data/data-articles.php";
+    $this->render("article", 
+    ["article" => $articles[$id] ]);
+     
+}
+    
+    //**********************************
+    
+    public function notFound(): void
+    {
+        $this->render("notFound", [
+            "tab" => $tab
+        ]);
+    }
+
+
+}
+
+?>

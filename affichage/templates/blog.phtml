@@ -1,0 +1,21 @@
+<main id="blog">
+    <h1>Liste des articles</h1>
+<ul>
+<?php foreach($data["articles"] as $id => $data) { ?>
+    <li>
+        <article>
+            <h2>
+             <?=  $data['titre']; ?>
+            </h2>
+        <section>
+             <?=  $data['resume']; ?>
+        </section>
+        </article>
+        <footer>
+           <a href="?route=article&id=<?= $id ?>">Lire l'article complet</a>
+        </footer>
+    </li>
+
+<?php }?>
+</ul>
+</main>
